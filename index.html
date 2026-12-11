@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lazy Capivara · small, free, ad-free apps</title>
+<meta name="description" content="Lazy Capivara is a Brazilian indie dev making small, free, ad-free apps, like Jambook, a clean chord reader for guitar players.">
+<meta name="theme-color" content="#17110f">
+<meta property="og:title" content="Lazy Capivara">
+<meta property="og:description" content="Small, free, ad-free apps. Made slowly, like a capybara in a hot spring.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17110f;--bg2:#211816;--ink:#f3ece8;--mute:#a8988f;--acc:#ff6b5c;--line:#3a2d29;--fur:#9e6b45;--fur2:#7f5536;--sn:#bd8c61}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+nav{display:flex;align-items:center;gap:14px;padding:max(18px,env(safe-area-inset-top)) 0 18px}
+nav b{font-size:20px;font-weight:800;flex:1;letter-spacing:-.01em}nav b span{color:var(--acc)}
+nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+.lang{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:600 14px Archivo,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding:56px 0 80px}
+.hero h1{font-size:clamp(44px,7vw,80px);line-height:1;margin:0 0 18px;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--acc)}
+.hero p{font-size:clamp(18px,2.2vw,22px);color:var(--mute);margin:0 0 30px;max-width:30ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:var(--acc);color:#1b0f0c}.btn.sec{border:1.5px solid var(--line);color:var(--ink)}
+.art{position:relative;aspect-ratio:1;max-width:440px;justify-self:center;width:100%}
+.art svg{width:100%;height:100%;overflow:visible}
+.zz{position:absolute;right:6%;top:10%;font:800 28px Archivo;color:var(--mute);animation:zz 3.2s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,10px)}40%{opacity:1}100%{opacity:0;transform:translate(18px,-26px)}}
+.bob{animation:bob 5s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes bob{50%{transform:translateY(6px) rotate(-1deg)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:24px 0 56px;text-align:left}.art{max-width:300px;order:-1}}
+</style>
+<div class="wrap">
+<nav><b>Lazy <span>Capivara</span></b><a href="#apps" data-i="nav_apps">Apps</a><a href="#about" data-i="nav_about">About</a><button class="lang" id="lang" type="button">PT</button></nav>
+<section class="hero">
+  <div>
+    <h1 data-i="h1">Small, free,<br><span>ad-free</span> apps.</h1>
+    <p data-i="lead">Made slowly and calmly in Brazil, like a capybara in a hot spring.</p>
+    <div class="cta"><a class="btn pri" href="https://jambook-app.netlify.app" data-i="try">Try Jambook</a><a class="btn sec" href="https://ko-fi.com/lazycapivara" target="_blank" rel="noopener" data-i="coffee">☕ Buy me a coffee</a></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 400 400"><circle cx="200" cy="215" r="170" fill="#ff6b5c"/>
+      <g class="bob">
+        <circle cx="118" cy="128" r="26" fill="var(--fur2)"/><circle cx="282" cy="128" r="26" fill="var(--fur2)"/>
+        <rect x="92" y="118" width="216" height="228" rx="78" fill="var(--fur)"/>
+        <rect x="128" y="228" width="144" height="100" rx="48" fill="var(--sn)"/>
+        <ellipse cx="178" cy="252" rx="11" ry="7" fill="#2a1a12"/><ellipse cx="222" cy="252" rx="11" ry="7" fill="#2a1a12"/>
+        <path d="M200 262v18M200 280a14 14 0 0 1-28 0M200 280a14 14 0 0 0 28 0" stroke="#2a1a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M134 188a17 17 0 0 0 34 0M232 188a17 17 0 0 0 34 0" stroke="#2a1a12" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <circle cx="200" cy="92" r="33" fill="#ff9e2e"/><ellipse cx="216" cy="58" rx="19" ry="8" transform="rotate(-28 216 58)" fill="#5c9e4c"/>
+      </g></svg>
+    <span class="zz">z z</span>
+  </div>
+</section>
+</div>
+
+<style>
+.band{padding:72px 0;border-top:1px solid var(--line)}
+.band h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 30px;letter-spacing:-.01em}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.card .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line)}
+.card h3{margin:4px 0 0;font-size:24px}.card p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:#2c2320;color:var(--ink)}
+.card .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:8px}.card .row a{font-weight:700;color:var(--acc);text-decoration:none}
+.card.soon{border-style:dashed;background:transparent}.card.soon h3{color:var(--mute)}
+</style>
+<section class="band" id="apps"><div class="wrap">
+  <h2 data-i="apps_h">The apps</h2>
+  <div class="apps">
+    <article class="card">
+      <div class="ic"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="14" r="10" fill="#ff6b5c"/><path d="M8.5 17.5 17 31l8.5-13.5Z" fill="#ff6b5c"/><text x="17" y="19" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#17110f">J</text></svg></div>
+      <h3>Jambook</h3>
+      <p data-i="jam_p">A clean chord reader for guitar players. Paste a chord sheet from your favorite site and play: auto-scroll, transpose, chord shapes and setlists, with no pop-ups.</p>
+      <div class="tags"><span data-i="t1">Auto-scroll</span><span data-i="t2">Transpose</span><span data-i="t3">Setlists</span><span data-i="t4">9 languages</span><span data-i="t5">Works offline</span></div>
+      <div class="row"><a href="https://jambook-app.netlify.app" data-i="open">Open app →</a><a href="https://github.com/lazy-capivara/jambook" target="_blank" rel="noopener" data-i="code">Code</a></div>
+    </article>
+    <article class="card soon">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#a8988f" stroke-width="2.2" stroke-linecap="round"><path d="M7 5h13l3 3v17H7z"/><path d="M11 12h8M11 17h8M11 22h5"/></svg></div>
+      <h3 data-i="soon_h">Next: a songwriting notebook</h3>
+      <p data-i="soon_p">Lyrics ideas, chord progressions and quick voice memos in one calm place. The capybara is working on it… slowly.</p>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.about p{color:var(--mute);margin:0 0 16px;max-width:60ch}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rules li{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.rules b{display:block;color:var(--ink)}.rules span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:40px 0 max(40px,env(safe-area-inset-bottom));color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}footer b{color:var(--ink);flex:1}
+footer a{text-decoration:none;font-weight:600}footer a:hover{color:var(--acc)}
+</style>
+<section class="band" id="about"><div class="wrap about">
+  <div><h2 data-i="about_h">Hi, I'm Lazy Capivara</h2>
+    <p data-i="about_p1">I'm a Brazilian dev who builds small tools for things I actually do, like playing guitar with friends, and then shares them for free.</p>
+    <p data-i="about_p2">No ads, no tracking, no accounts. If something I made helps you, a coffee on Ko-fi keeps the capybara coding.</p>
+    <a class="btn pri" href="https://ko-fi.com/lazycapivara" target="_blank" rel="noopener" data-i="support">☕ Support on Ko-fi</a></div>
+  <ul class="rules">
+    <li><b data-i="r1">Free, for real</b><span data-i="r1s">No paywalls, no "premium" version.</span></li>
+    <li><b data-i="r2">No ads, no tracking</b><span data-i="r2s">Your songs and data stay on your device.</span></li>
+    <li><b data-i="r3">Small and calm</b><span data-i="r3s">Each app does one thing well, without noise.</span></li>
+  </ul>
+</div></section>
+<footer><div class="wrap"><b>Lazy Capivara 🦫</b><a href="https://jambook-app.netlify.app">Jambook</a><a href="https://github.com/lazy-capivara" target="_blank" rel="noopener">GitHub</a><a href="https://ko-fi.com/lazycapivara" target="_blank" rel="noopener">Ko-fi</a></div></footer>
+
+<script>
+{
+const PT={nav_apps:'Apps',nav_about:'Sobre',h1:'Apps pequenos,<br>gratuitos e <span>sem anúncios</span>.',lead:'Feitos com calma no Brasil, como uma capivara numa fonte termal.',try:'Experimente o Jambook',coffee:'☕ Me pague um café',
+apps_h:'Os apps',jam_p:'Um leitor de cifras limpo para quem toca violão. Cole a cifra do seu site favorito e toque: rolagem automática, transposição, desenho dos acordes e setlists, sem pop-ups.',
+t1:'Rolagem automática',t2:'Transposição',t3:'Setlists',t4:'9 idiomas',t5:'Funciona offline',open:'Abrir o app →',code:'Código',
+soon_h:'Em breve: um caderno de composição',soon_p:'Ideias de letra, progressões de acordes e gravações rápidas num lugar só. A capivara está trabalhando nisso… devagar.',
+about_h:'Oi, eu sou a Lazy Capivara',about_p1:'Sou um dev brasileiro que cria ferramentas pequenas para coisas que eu mesmo faço, como tocar violão com os amigos, e compartilha de graça.',
+about_p2:'Sem anúncios, sem rastreamento, sem cadastro. Se algo que eu fiz te ajudou, um café no Ko-fi mantém a capivara programando.',support:'☕ Apoiar no Ko-fi',
+r1:'Grátis de verdade',r1s:'Sem paywall, sem versão “premium”.',r2:'Sem anúncios, sem rastreamento',r2s:'Suas músicas e dados ficam no seu aparelho.',r3:'Pequeno e tranquilo',r3s:'Cada app faz uma coisa bem feita, sem barulho.'};
+const EN={};for(const el of document.querySelectorAll('[data-i]'))EN[el.dataset.i]=el.innerHTML;
+let L;try{L=localStorage.getItem('lc-lang')}catch(e){}
+if(!L)L=/^pt/i.test(navigator.language||'')?'pt':'en';
+const apply=()=>{const D=L==='pt'?PT:EN;for(const el of document.querySelectorAll('[data-i]'))if(D[el.dataset.i])el.innerHTML=D[el.dataset.i];
+  document.documentElement.lang=L==='pt'?'pt-BR':'en';document.getElementById('lang').textContent=L==='pt'?'EN':'PT'};
+document.getElementById('lang').onclick=()=>{L=L==='pt'?'en':'pt';try{localStorage.setItem('lc-lang',L)}catch(e){}apply()};
+apply();
+}
+</script>
+</body></html>
