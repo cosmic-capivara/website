@@ -7,18 +7,25 @@
 <meta name="description" content="Lembrete de Água is a small, free, ad-free hydration tracker by Cosmic Capivara. Log each glass, reach your daily goal, no account, data stays on your device.">
 <meta name="theme-color" content="#17110f">
 <meta property="og:title" content="Lembrete de Água · Cosmic Capivara">
-<meta property="og:description" content="A calm little hydration tracker. Small, free, ad-free.">
+<meta property="og:description" content="A calm little hydration tracker, with a capybara. Small, free, ad-free.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Água">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#17110f;--bg2:#211816;--ink:#f3ece8;--mute:#a8988f;--acc:#4db8e8;--acc2:#2b7fb8;--line:#3a2d29}
+:root{--bg:#17110f;--bg2:#211816;--ink:#f3ece8;--mute:#a8988f;--acc:#4db8e8;--acc2:#2b7fb8;--line:#3a2d29;--coral:#ff6b5c;--fur:#9e6b45;--fur2:#7f5536;--sn:#bd8c61}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:880px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
 nav{display:flex;align-items:center;gap:14px;padding:max(18px,env(safe-area-inset-top)) 0 18px}
-nav b{font-size:20px;font-weight:800;flex:1;letter-spacing:-.01em}nav b span{color:#ff6b5c}
+nav b{font-size:20px;font-weight:800;flex:1;letter-spacing:-.01em}nav b span{color:var(--coral)}
 nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
 .lang{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:600 14px Archivo,sans-serif;cursor:pointer}
 h1{font-size:clamp(36px,6vw,56px);line-height:1.02;margin:18px 0 10px;font-weight:800;letter-spacing:-.02em}
@@ -28,19 +35,38 @@ h1 span{color:var(--acc)}
 .card h2{margin:0 0 14px;font-size:22px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
-/* progress circle: ring + water fill */
-.circle{position:relative;width:min(260px,78vw);aspect-ratio:1;margin:6px auto 4px}
-.circle svg{width:100%;height:100%;display:block}
-.ring{transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1)}
-.water{transition:y .6s cubic-bezier(.22,1,.36,1)}
-.center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.center b{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.02em}
-.center span{color:var(--mute);font-size:15px}
-.streak{text-align:center;color:var(--mute);margin:8px 0 0}.streak b{color:var(--ink)}
+/* capybara hot spring */
+.scene{position:relative;max-width:340px;margin:0 auto}
+.scene svg{width:100%;height:auto;display:block}
+.pool{transition:y .8s cubic-bezier(.22,1,.36,1)}
+.capi{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.bob{animation:bob 5s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes bob{50%{transform:translateY(4px) rotate(-.6deg)}}
+.steam{opacity:.5;animation:steam 3.4s ease-in-out infinite}
+@keyframes steam{50%{opacity:.15;transform:translateY(-5px)}}
+.zz{opacity:0;font:800 26px Archivo,sans-serif;fill:var(--mute)}
+.goal .zz{animation:zz 3.2s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,8px)}40%{opacity:1}100%{opacity:0;transform:translate(14px,-20px)}}
+.eyes-open,.eyes-closed,.tongue{display:none}
+.low .eyes-open,.mid .eyes-open{display:block}
+.goal .eyes-closed{display:block}
+.low .tongue{display:block}
+.splash{opacity:0}
+.celebrate .splash{animation:splash 1.1s ease-out}
+@keyframes splash{0%{opacity:0;transform:translateY(6px)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+.total{text-align:center;margin-top:6px}
+.total b{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.02em;display:block}
+.total span{color:var(--mute);font-size:15px}
+.streak{text-align:center;color:var(--mute);margin:10px 0 0}.streak b{color:var(--ink)}
+.freeze{text-align:center;color:var(--mute);font-size:14px;margin:2px 0 0}
+.share{display:none;margin:14px auto 0}
+.share.on{display:block}
 /* logging controls */
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 button{font:600 16px Archivo,sans-serif;cursor:pointer}
-.qbtn{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;min-height:54px;transition:transform .2s,border-color .2s}
+.qbtn{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;min-height:72px;padding:10px 6px;transition:transform .2s,border-color .2s;display:grid;gap:2px;place-content:center}
+.qbtn small{color:var(--mute);font-size:13px;font-weight:600}
+.qbtn b{font-size:19px}
 .qbtn:hover{border-color:var(--acc)}.qbtn:active{transform:scale(.96)}
 .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 input,select{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:50px;font:600 16px Archivo,sans-serif}
@@ -48,12 +74,18 @@ input[type=number]{width:130px}
 .btn{background:var(--acc);color:#0b2233;border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;transition:transform .2s}
 .btn:active{transform:scale(.96)}
 .btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn[hidden]{display:none}
 .entries{color:var(--mute);font-size:15px;margin:16px 0 0}
 .entries:empty{display:none}
 /* reminder banner */
 .banner{display:none;background:#12303f;border:1px solid var(--acc2);border-radius:18px;padding:16px 20px;margin-bottom:18px;align-items:center;gap:14px}
 .banner.on{display:flex}
 .banner p{margin:0;flex:1}.banner b{color:var(--acc)}
+/* onboarding */
+.onboard{display:none;border-color:var(--acc2)}
+.onboard.on{display:block}
+.onboard .set{margin-top:6px}
+.suggest{font-size:19px;margin:14px 0 0}.suggest b{color:var(--acc)}
 /* settings */
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
 .set label{display:grid;gap:6px;color:var(--mute);font-size:15px;font-weight:600}
@@ -61,6 +93,7 @@ input[type=number]{width:130px}
 .check{display:flex;align-items:center;gap:10px;color:var(--ink)}
 .check input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
 .note{color:var(--mute);font-size:15px;margin:14px 0 0}
+.setrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 /* 7-day history */
 .hist{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end}
 .day{display:grid;gap:6px;text-align:center;color:var(--mute);font-size:13px}
@@ -77,7 +110,26 @@ footer a{text-decoration:none;font-weight:600}footer a:hover{color:var(--acc)}
 <nav><b>Cosmic <span>Capivara</span></b><a href="../" data-i="nav_home">Home</a><a href="../#apps" data-i="nav_apps">Apps</a><button class="lang" id="lang" type="button">PT</button></nav>
 
 <h1>Lembrete de <span>Água</span></h1>
-<p class="lead" data-i="lead">A calm little hydration tracker. Log each glass and watch the circle fill toward your daily goal. No ads, no tracking, no account — everything stays on your device.</p>
+<p class="lead" data-i="lead">A calm little hydration tracker. Log each glass and watch the capybara relax into her hot spring as you reach your daily goal. No ads, no tracking, no account — everything stays on your device.</p>
+
+<section class="card onboard" id="onboard" aria-labelledby="ob_h">
+  <h2 id="ob_h" data-i="ob_h">First, your daily goal 🦫</h2>
+  <p class="note" style="margin-top:0" data-i="ob_p">Ten seconds: tell the capybara your weight and how active your days are, and she'll suggest a goal. It's just a starting point, not medical advice — you can change it any time.</p>
+  <div class="set">
+    <label><span data-i="ob_weight">Weight (kg)</span><input type="number" id="obWeight" min="30" max="250" step="1" inputmode="numeric" placeholder="70"></label>
+    <label><span data-i="ob_act">Activity</span>
+      <select id="obAct">
+        <option value="0" data-i="ob_light">Light — mostly sitting</option>
+        <option value="1" selected data-i="ob_mod">Moderate — some movement</option>
+        <option value="2" data-i="ob_intense">Intense — training / physical work</option>
+      </select></label>
+  </div>
+  <p class="suggest" id="obSuggest"></p>
+  <div class="setrow">
+    <button class="btn" id="obUse" type="button" data-i="ob_use">Use this goal</button>
+    <button class="btn sec" id="obSkip" type="button" data-i="ob_skip">Skip — keep 2 L</button>
+  </div>
+</section>
 
 <div class="banner" id="banner" role="status">
   <p><b data-i="banner_h">Time for water 💧</b><br><span data-i="banner_p">A glass now keeps the day on track.</span></p>
@@ -86,34 +138,53 @@ footer a{text-decoration:none;font-weight:600}footer a:hover{color:var(--acc)}
 
 <div class="grid">
   <section class="card" aria-label="Progress">
-    <div class="circle">
-      <svg viewBox="0 0 240 240" aria-hidden="true">
-        <defs><clipPath id="cup"><circle cx="120" cy="120" r="100"/></clipPath></defs>
-        <circle cx="120" cy="120" r="100" fill="#1a2b33"/>
-        <g clip-path="url(#cup)"><rect class="water" id="water" x="20" y="220" width="200" height="200" fill="#2b7fb8" opacity=".55"/></g>
-        <circle cx="120" cy="120" r="108" fill="none" stroke="#3a2d29" stroke-width="10"/>
-        <circle class="ring" id="ring" cx="120" cy="120" r="108" fill="none" stroke="#4db8e8" stroke-width="10" stroke-linecap="round"
-          stroke-dasharray="678.6" stroke-dashoffset="678.6" transform="rotate(-90 120 120)"/>
+    <div class="scene low" id="scene">
+      <svg viewBox="0 0 340 260" aria-hidden="true">
+        <defs>
+          <radialGradient id="sky" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#5b3fa8"/><stop offset="1" stop-color="#231a4d"/></radialGradient>
+          <clipPath id="poolclip"><rect x="30" y="150" width="280" height="92" rx="46"/></clipPath>
+        </defs>
+        <circle cx="170" cy="128" r="118" fill="url(#sky)"/>
+        <g fill="#f3ece8"><circle cx="86" cy="62" r="2.6"/><circle cx="258" cy="52" r="2.2"/><circle cx="282" cy="108" r="3"/><circle cx="60" cy="122" r="1.8"/><circle cx="226" cy="34" r="1.8"/></g>
+        <g class="steam" stroke="#cfd8dc" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M96 148c-6-10 6-14 0-24"/><path d="M244 148c-6-10 6-14 0-24"/>
+        </g>
+        <g class="capi" id="capi"><g class="bob">
+          <circle cx="116" cy="86" r="20" fill="var(--fur2)"/><circle cx="224" cy="86" r="20" fill="var(--fur2)"/>
+          <rect x="96" y="78" width="148" height="118" rx="56" fill="var(--fur)"/>
+          <rect x="124" y="140" width="92" height="52" rx="26" fill="var(--sn)"/>
+          <ellipse cx="156" cy="156" rx="8" ry="5" fill="#2a1a12"/><ellipse cx="184" cy="156" rx="8" ry="5" fill="#2a1a12"/>
+          <path d="M170 162v10M170 172a10 10 0 0 1-20 0M170 172a10 10 0 0 0 20 0" stroke="#2a1a12" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g class="tongue"><ellipse cx="170" cy="186" rx="9" ry="12" fill="#e58aa5"/></g>
+          <g class="eyes-open" fill="#2a1a12"><circle cx="140" cy="122" r="6"/><circle cx="200" cy="122" r="6"/></g>
+          <g class="eyes-closed" stroke="#2a1a12" stroke-width="5" fill="none" stroke-linecap="round"><path d="M128 122a12 12 0 0 0 24 0"/><path d="M188 122a12 12 0 0 0 24 0"/></g>
+          <g transform="rotate(-18 170 62)"><ellipse cx="170" cy="62" rx="42" ry="11" fill="none" stroke="#ff6b5c" stroke-width="6"/><circle cx="170" cy="62" r="23" fill="#ff9e2e"/><path d="M128 62a42 11 0 0 0 84 0" fill="none" stroke="#ff6b5c" stroke-width="6" stroke-linecap="round"/></g>
+        </g></g>
+        <g clip-path="url(#poolclip)">
+          <rect x="30" y="150" width="280" height="92" fill="#12303f"/>
+          <rect class="pool" id="pool" x="30" y="242" width="280" height="92" fill="#2b7fb8" opacity=".82"/>
+          <g class="splash" fill="#bfe6f7"><circle cx="110" cy="168" r="5"/><circle cx="170" cy="156" r="6"/><circle cx="232" cy="168" r="5"/></g>
+        </g>
+        <rect x="30" y="150" width="280" height="92" rx="46" fill="none" stroke="#3a2d29" stroke-width="3"/>
+        <text class="zz" x="248" y="76">z z</text>
       </svg>
-      <div class="center"><b id="total">0 ml</b><span id="ofgoal"></span></div>
     </div>
+    <div class="total"><b id="total">0 ml</b><span id="ofgoal"></span></div>
     <p class="streak" id="streak"></p>
+    <p class="freeze" data-i="freeze">One missed day a week is forgiven — the capybara doesn't judge. 🦫</p>
+    <button class="btn sec share" id="share" type="button" data-i="share">Share my streak</button>
   </section>
 
   <section class="card">
     <h2 data-i="log_h">Log a drink</h2>
-    <div class="quick">
-      <button class="qbtn" type="button" data-ml="100">100 ml</button>
-      <button class="qbtn" type="button" data-ml="200">200 ml</button>
-      <button class="qbtn" type="button" data-ml="300">300 ml</button>
-      <button class="qbtn" type="button" data-ml="500">500 ml</button>
-    </div>
+    <div class="quick" id="quick"></div>
     <div class="row">
       <input type="number" id="custom" min="1" max="2000" step="10" inputmode="numeric" placeholder="ml" aria-label="ml">
       <button class="btn" id="add" type="button" data-i="add">Add</button>
       <button class="btn sec" id="undo" type="button" data-i="undo">Undo last</button>
     </div>
     <p class="entries" id="entries"></p>
+    <p class="sr" id="live" aria-live="polite"></p>
   </section>
 </div>
 
@@ -129,8 +200,19 @@ footer a{text-decoration:none;font-weight:600}footer a:hover{color:var(--acc)}
         <option value="1">1 h</option><option value="2">2 h</option><option value="3">3 h</option><option value="4">4 h</option>
       </select></label>
   </div>
+  <div class="set" style="margin-top:14px">
+    <label><span data-i="preset1">Glass (ml)</span><input type="number" id="preset0" min="10" max="2000" step="10"></label>
+    <label><span data-i="preset2">Bottle (ml)</span><input type="number" id="preset1" min="10" max="2000" step="10"></label>
+    <label><span data-i="preset3">Big bottle (ml)</span><input type="number" id="preset2" min="10" max="2000" step="10"></label>
+  </div>
   <p class="note" id="nextRem"></p>
-  <p class="note" data-i="rem_note">Honest note: reminders only appear inside this page while it is open — the web can't nudge you from a closed tab without notifications and accounts, and this app has neither. Keeping the tab open (or adding it to your home screen) works best.</p>
+  <div class="setrow">
+    <button class="btn sec" id="notifBtn" type="button" data-i="notif_btn">Enable notifications</button>
+    <button class="btn sec" id="installBtn" type="button" hidden data-i="install_btn">Install app</button>
+    <button class="btn sec" id="redoGoal" type="button" data-i="redo_goal">Recalculate goal</button>
+  </div>
+  <p class="note" id="notifState"></p>
+  <p class="note" data-i="rem_note">Honest note: reminders are generated on your device — no server, nothing leaves it. They work best with the app installed on your home screen; on iPhone, notifications only work after installing (Share → Add to Home Screen). With the page simply open in a tab, the in-page banner still shows.</p>
 </section>
 
 <section class="card">
@@ -145,53 +227,96 @@ footer a{text-decoration:none;font-weight:600}footer a:hover{color:var(--acc)}
 {
 /* Lembrete de Água — single file, localStorage only, no tracking. */
 const PT={nav_home:'Início',nav_apps:'Apps',nav_home2:'Início',code:'Código',coffee:'☕ Me pague um café',
-lead:'Um lembrete de hidratação simples e tranquilo. Registre cada copo e veja o círculo encher até sua meta diária. Sem anúncios, sem rastreamento, sem cadastro — tudo fica no seu aparelho.',
+lead:'Um lembrete de hidratação simples e tranquilo. Registre cada copo e veja a capivara relaxar na fonte termal conforme você chega à meta diária. Sem anúncios, sem rastreamento, sem cadastro — tudo fica no seu aparelho.',
+ob_h:'Primeiro, sua meta diária 🦫',
+ob_p:'Dez segundos: diga à capivara seu peso e o quanto seus dias são ativos, e ela sugere uma meta. É só um ponto de partida, não é orientação médica — dá para mudar quando quiser.',
+ob_weight:'Peso (kg)',ob_act:'Atividade',ob_light:'Leve — quase sempre sentado',ob_mod:'Moderada — algum movimento',ob_intense:'Intensa — treino / trabalho físico',
+ob_use:'Usar esta meta',ob_skip:'Pular — manter 2 L',
 banner_h:'Hora de beber água 💧',banner_p:'Um copo agora mantém o dia no ritmo.',dismiss:'Depois',
+freeze:'Um dia perdido por semana é perdoado — a capivara não julga. 🦫',share:'Compartilhar minha sequência',
 log_h:'Registrar',add:'Adicionar',undo:'Desfazer último',
 set_h:'Meta e lembretes',goal:'Meta diária (ml)',rem_on:'Lembretes',rem_on2:'Ativados',rem_start:'Das',rem_end:'Até',rem_every:'A cada',
-rem_note:'Sendo honesto: os lembretes só aparecem dentro desta página enquanto ela está aberta — a web não consegue te avisar com a aba fechada sem notificações e cadastro, e este app não tem nenhum dos dois. Manter a aba aberta (ou adicionar à tela inicial) funciona melhor.',
+preset1:'Copo (ml)',preset2:'Garrafa (ml)',preset3:'Garrafão (ml)',
+notif_btn:'Ativar notificações',install_btn:'Instalar o app',redo_goal:'Recalcular a meta',
+rem_note:'Sendo honesto: os lembretes são gerados no seu aparelho — sem servidor, nada sai dele. Funcionam melhor com o app instalado na tela inicial; no iPhone, as notificações só funcionam depois de instalar (Compartilhar → Adicionar à Tela de Início). Com a página aberta numa aba, o aviso dentro da página continua aparecendo.',
 hist_h:'Últimos 7 dias'};
 const EN={};for(const el of document.querySelectorAll('[data-i]'))EN[el.dataset.i]=el.innerHTML;
 const S={
- en:{of:'of',goalMet:'Goal reached — nicely done! 🎉',streak:d=>d===1?'<b>1 day</b> streak':`<b>${d} days</b> streak`,noStreak:'Reach today’s goal to start a streak',
-     today:'Today so far',next:t=>`Next reminder at ${t}.`,remOff:'Reminders are off.',remDone:'No more reminders today.',fmt:ml=>ml>=1000?(ml/1000).toFixed(ml%1000?1:0)+' L':ml+' ml'},
- pt:{of:'de',goalMet:'Meta batida — muito bem! 🎉',streak:d=>d===1?'<b>1 dia</b> de sequência':`<b>${d} dias</b> de sequência`,noStreak:'Bata a meta de hoje para começar uma sequência',
-     today:'Hoje até agora',next:t=>`Próximo lembrete às ${t}.`,remOff:'Lembretes desligados.',remDone:'Sem mais lembretes hoje.',fmt:ml=>ml>=1000?(ml/1000).toFixed(ml%1000?1:0).replace('.',',')+' L':ml+' ml'}};
+ en:{of:'of',goalMet:'Goal reached — the capybara is asleep in the spring. 🎉',streak:d=>d===1?'<b>1 day</b> streak':`<b>${d} days</b> streak`,noStreak:'Reach today’s goal to start a streak',
+     today:'Today so far',next:t=>`Next reminder at ${t}.`,remOff:'Reminders are off.',remDone:'No more reminders today.',fmt:ml=>ml>=1000?(ml/1000).toFixed(ml%1000?1:0)+' L':ml+' ml',
+     presets:['Glass','Bottle','Big bottle'],logged:(a,b)=>`Logged ${a}. Total today: ${b}.`,
+     suggest:g=>`Suggested goal: <b>${g}</b> a day`,suggestNone:'Enter your weight and the capybara does the math.',
+     notifOn:'Notifications are on for this device.',notifOff:'Notifications are off — the in-page banner still shows.',notifDenied:'Notifications are blocked in the browser settings for this site.',notifNA:'This browser does not support notifications here — the in-page banner still shows.',
+     notifTitle:'Time for water 💧',notifBody:'A glass now keeps the day on track. — Lembrete de Água',
+     shareText:d=>`${d} ${d===1?'day':'days'} hydrated 🦫💧 with Lembrete de Água by Cosmic Capivara`,copied:'Copied — paste it anywhere.'},
+ pt:{of:'de',goalMet:'Meta batida — a capivara dormiu na fonte termal. 🎉',streak:d=>d===1?'<b>1 dia</b> de sequência':`<b>${d} dias</b> de sequência`,noStreak:'Bata a meta de hoje para começar uma sequência',
+     today:'Hoje até agora',next:t=>`Próximo lembrete às ${t}.`,remOff:'Lembretes desligados.',remDone:'Sem mais lembretes hoje.',fmt:ml=>ml>=1000?(ml/1000).toFixed(ml%1000?1:0).replace('.',',')+' L':ml+' ml',
+     presets:['Copo','Garrafa','Garrafão'],logged:(a,b)=>`Registrado ${a}. Total de hoje: ${b}.`,
+     suggest:g=>`Meta sugerida: <b>${g}</b> por dia`,suggestNone:'Digite seu peso que a capivara faz a conta.',
+     notifOn:'Notificações ativadas neste aparelho.',notifOff:'Notificações desligadas — o aviso dentro da página continua aparecendo.',notifDenied:'As notificações estão bloqueadas nas configurações do navegador para este site.',notifNA:'Este navegador não suporta notificações aqui — o aviso dentro da página continua aparecendo.',
+     notifTitle:'Hora de beber água 💧',notifBody:'Um copo agora mantém o dia no ritmo. — Lembrete de Água',
+     shareText:d=>`${d} ${d===1?'dia':'dias'} hidratado 🦫💧 com o Lembrete de Água, do Cosmic Capivara`,copied:'Copiado — é só colar onde quiser.'}};
 let L;try{L=localStorage.getItem('lc-lang')}catch(e){}
 if(!L)L=/^pt/i.test(navigator.language||'')?'pt':'en';
 
-/* state */
+/* state — existing users keep their data and are never forced into onboarding */
 const KEY='lembrete-agua';
-let st={goal:2000,rem:{on:true,start:'08:00',end:'22:00',every:2},days:{},dismissed:''};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.days)st=Object.assign(st,s)}catch(e){}
+let st={goal:2000,rem:{on:true,start:'08:00',end:'22:00',every:2},days:{},dismissed:'',notified:'',
+        presets:[200,500,1000],notif:false,onboarded:false,weight:'',act:1};
+let hadSave=false;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.days){hadSave=true;st=Object.assign(st,s)}}catch(e){}
+if(hadSave)st.onboarded=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dayKey(new Date());
 const entries=k=>(st.days[k]||[]);
 const totalOf=k=>entries(k).reduce((a,e)=>a+e.ml,0);
-/* keep the last ~60 days */
 for(const k of Object.keys(st.days))if((Date.now()-new Date(k+'T12:00'))>60*864e5)delete st.days[k];
 
 const $=id=>document.getElementById(id);
 const mins=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
 const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const slots=()=>{const out=[];for(let m=mins(st.rem.start);m<=mins(st.rem.end);m+=st.rem.every*60)out.push(m);return out};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let swReg=null,wasGoal=false;
+
+function streakDays(){
+  /* consecutive goal days, forgiving one missed day in the last 7 */
+  let streak=0,freezeUsed=false;const d=new Date(),todayD=new Date();
+  if(totalOf(dayKey(d))<st.goal)d.setDate(d.getDate()-1);
+  for(let i=0;i<400;i++){
+    if(totalOf(dayKey(d))>=st.goal){streak++}
+    else{
+      const age=Math.round((todayD-d)/864e5);
+      const prev=new Date(d);prev.setDate(prev.getDate()-1);
+      if(!freezeUsed&&streak>0&&age<=7&&totalOf(dayKey(prev))>=st.goal){freezeUsed=true}
+      else break;
+    }
+    d.setDate(d.getDate()-1);
+  }
+  return streak;
+}
 
 function render(){
-  const t=S[L],k=today(),tot=totalOf(k),pct=Math.min(1,tot/st.goal);
+  const t=S[L],k=today(),tot=totalOf(k),pct=Math.min(1,tot/st.goal),goal=tot>=st.goal;
   $('total').textContent=t.fmt(tot);
-  $('ofgoal').textContent=tot>=st.goal?t.goalMet:`${t.of} ${t.fmt(st.goal)} · ${Math.round(pct*100)}%`;
-  $('ring').style.strokeDashoffset=678.6*(1-pct);
-  $('water').setAttribute('y',220-200*pct);
-  /* streak: consecutive goal days ending today (or yesterday, if today is still open) */
-  let streak=0;const d=new Date();
-  if(totalOf(dayKey(d))<st.goal)d.setDate(d.getDate()-1);
-  while(totalOf(dayKey(d))>=st.goal){streak++;d.setDate(d.getDate()-1)}
+  $('ofgoal').textContent=goal?t.goalMet:`${t.of} ${t.fmt(st.goal)} · ${Math.round(pct*100)}%`;
+  $('pool').setAttribute('y',242-84*pct);
+  $('capi').style.transform=`translateY(${Math.round(16*pct)}px)`;
+  const scene=$('scene');
+  scene.className='scene '+(goal?'goal':pct<.35?'low':'mid')+(goal&&!wasGoal&&!reduced?' celebrate':'');
+  wasGoal=goal;
+  const streak=streakDays();
   $('streak').innerHTML=streak?t.streak(streak):t.noStreak;
-  /* today's entries */
+  $('share').classList.toggle('on',streak>=2||goal);
+  $('share').dataset.days=Math.max(streak,goal?1:0);
   const es=entries(k);
   $('entries').textContent=es.length?`${t.today}: `+es.map(e=>`${t.fmt(e.ml)} · ${e.t}`).join('  ·  '):'';
   $('undo').disabled=!es.length;
+  /* quick presets */
+  $('quick').innerHTML=st.presets.map((ml,i)=>
+    `<button class="qbtn" type="button" data-ml="${ml}" aria-label="${t.presets[i]} ${t.fmt(ml)}"><small>${t.presets[i]}</small><b>${t.fmt(ml)}</b></button>`).join('');
+  for(const b of $('quick').children)b.onclick=()=>log(+b.dataset.ml);
   /* 7-day history */
   const loc=L==='pt'?'pt-BR':'en-US';let html='';
   for(let i=6;i>=0;i--){const dd=new Date();dd.setDate(dd.getDate()-i);const kk=dayKey(dd),v=totalOf(kk);
@@ -201,17 +326,19 @@ function render(){
   const now=new Date(),nowM=now.getHours()*60+now.getMinutes(),ss=slots();
   const due=ss.filter(m=>m<=nowM).pop();
   const lastT=es.length?mins(es[es.length-1].t):-1;
-  const overdue=st.rem.on&&due!==undefined&&nowM<=mins(st.rem.end)&&tot<st.goal&&lastT<due&&st.dismissed!==k+'@'+due;
+  const overdue=st.rem.on&&due!==undefined&&nowM<=mins(st.rem.end)&&!goal&&lastT<due&&st.dismissed!==k+'@'+due;
   $('banner').classList.toggle('on',!!overdue);
+  if(overdue)maybeNotify(k+'@'+due);
   const next=ss.find(m=>m>nowM);
   $('nextRem').textContent=!st.rem.on?t.remOff:(next!==undefined&&nowM<=mins(st.rem.end)?t.next(hhmm(next)):t.remDone);
+  renderNotifState();
 }
 function applyLang(){
   const D=L==='pt'?PT:EN;
   for(const el of document.querySelectorAll('[data-i]'))if(D[el.dataset.i])el.innerHTML=D[el.dataset.i];
   document.documentElement.lang=L==='pt'?'pt-BR':'en';
   $('lang').textContent=L==='pt'?'EN':'PT';
-  render();
+  render();renderSuggest();
 }
 $('lang').onclick=()=>{L=L==='pt'?'en':'pt';try{localStorage.setItem('lc-lang',L)}catch(e){}applyLang()};
 
@@ -221,8 +348,9 @@ function log(ml){
   const k=today(),now=new Date();
   (st.days[k]=st.days[k]||[]).push({ml:Math.round(ml),t:hhmm(now.getHours()*60+now.getMinutes())});
   save();render();
+  if(!reduced&&navigator.vibrate)navigator.vibrate(15);
+  $('live').textContent=S[L].logged(S[L].fmt(Math.round(ml)),S[L].fmt(totalOf(k)));
 }
-for(const b of document.querySelectorAll('.qbtn'))b.onclick=()=>log(+b.dataset.ml);
 $('add').onclick=()=>{log(+$('custom').value);$('custom').value=''};
 $('custom').addEventListener('keydown',e=>{if(e.key==='Enter')$('add').click()});
 $('undo').onclick=()=>{const es=st.days[today()];if(es&&es.length){es.pop();save();render()}};
@@ -230,20 +358,97 @@ $('dismiss').onclick=()=>{
   const now=new Date(),due=slots().filter(m=>m<=now.getHours()*60+now.getMinutes()).pop();
   st.dismissed=today()+'@'+due;save();render();
 };
+$('share').onclick=async()=>{
+  const text=S[L].shareText(+$('share').dataset.days||1);
+  try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);$('live').textContent=S[L].copied}catch(e){}
+};
+
+/* onboarding / smart goal: ~35 ml/kg, modest activity adjustment, rounded to 100 ml */
+function suggestedGoal(){
+  const w=parseFloat($('obWeight').value);
+  if(!(w>=30&&w<=250))return null;
+  const perKg=[32,35,40][+$('obAct').value]||35;
+  return Math.min(5000,Math.max(1000,Math.round(w*perKg/100)*100));
+}
+function renderSuggest(){
+  const g=suggestedGoal();
+  $('obSuggest').innerHTML=g?S[L].suggest(S[L].fmt(g)):S[L].suggestNone;
+  $('obUse').disabled=!g;
+}
+function openOnboard(){
+  $('obWeight').value=st.weight||'';$('obAct').value=st.act;
+  $('onboard').classList.add('on');renderSuggest();
+  $('onboard').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+}
+function closeOnboard(goal){
+  if(goal)st.goal=goal;
+  st.weight=$('obWeight').value;st.act=+$('obAct').value;st.onboarded=true;
+  $('goal').value=st.goal;$('onboard').classList.remove('on');save();render();
+}
+$('obWeight').addEventListener('input',renderSuggest);
+$('obAct').addEventListener('change',renderSuggest);
+$('obUse').onclick=()=>closeOnboard(suggestedGoal());
+$('obSkip').onclick=()=>closeOnboard(null);
+$('redoGoal').onclick=openOnboard;
+
+/* notifications (opt-in, on-device only) */
+function renderNotifState(){
+  const t=S[L];let msg;
+  if(!('Notification' in window))msg=t.notifNA;
+  else if(Notification.permission==='denied')msg=t.notifDenied;
+  else if(st.notif&&Notification.permission==='granted')msg=t.notifOn;
+  else msg=t.notifOff;
+  $('notifState').textContent=msg;
+  $('notifBtn').hidden=!('Notification' in window)||(st.notif&&Notification.permission==='granted');
+}
+$('notifBtn').onclick=async()=>{
+  if(!('Notification' in window))return;
+  const p=await Notification.requestPermission();
+  st.notif=p==='granted';save();renderNotifState();
+};
+function maybeNotify(slotKey){
+  if(!st.notif||!('Notification' in window)||Notification.permission!=='granted')return;
+  if(st.notified===slotKey)return;
+  st.notified=slotKey;save();
+  const t=S[L],opts={body:t.notifBody,icon:'../avatar.png',tag:'lembrete-agua'};
+  if(swReg&&swReg.showNotification)swReg.showNotification(t.notifTitle,opts).catch(()=>{try{new Notification(t.notifTitle,opts)}catch(e){}});
+  else try{new Notification(t.notifTitle,opts)}catch(e){}
+}
+
+/* install affordance */
+let installPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});
+$('installBtn').onclick=async()=>{
+  if(!installPrompt)return;
+  installPrompt.prompt();
+  const choice=await installPrompt.userChoice.catch(()=>null);
+  if(choice&&choice.outcome==='accepted')$('installBtn').hidden=true;
+  installPrompt=null;
+};
+addEventListener('appinstalled',()=>{$('installBtn').hidden=true});
 
 /* settings */
 $('goal').value=st.goal;$('remOn').checked=st.rem.on;
 $('remStart').value=st.rem.start;$('remEnd').value=st.rem.end;$('remEvery').value=st.rem.every;
+st.presets.forEach((ml,i)=>{$('preset'+i).value=ml});
 const setChanged=()=>{
   const g=Math.round(+$('goal').value);
   if(g>=250&&g<=6000)st.goal=g;
   st.rem={on:$('remOn').checked,start:$('remStart').value||'08:00',end:$('remEnd').value||'22:00',every:+$('remEvery').value};
   if(mins(st.rem.end)<mins(st.rem.start))st.rem.end=st.rem.start;
+  st.presets=[0,1,2].map(i=>{const v=Math.round(+$('preset'+i).value);return v>=10&&v<=2000?v:st.presets[i]});
   save();render();
 };
-for(const id of['goal','remOn','remStart','remEnd','remEvery'])$(id).addEventListener('change',setChanged);
+for(const id of['goal','remOn','remStart','remEnd','remEvery','preset0','preset1','preset2'])$(id).addEventListener('change',setChanged);
+
+/* PWA: offline shell */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
+}
 
 applyLang();
+if(!st.onboarded)openOnboard();
 setInterval(render,60000); /* re-check reminders + day rollover while open */
 }
 </script>
