@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script>if(location.hostname==="lazy-capivara.pages.dev")location.replace("https://cosmic-capivara.pages.dev"+location.pathname+location.search+location.hash)</script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lembrete de Água · Cosmic Capivara</title>
+<meta name="description" content="Lembrete de Água is a small, free, ad-free hydration tracker by Cosmic Capivara. Log each glass, reach your daily goal, no account, data stays on your device.">
+<meta name="theme-color" content="#17110f">
+<meta property="og:title" content="Lembrete de Água · Cosmic Capivara">
+<meta property="og:description" content="A calm little hydration tracker. Small, free, ad-free.">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17110f;--bg2:#211816;--ink:#f3ece8;--mute:#a8988f;--acc:#4db8e8;--acc2:#2b7fb8;--line:#3a2d29}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+nav{display:flex;align-items:center;gap:14px;padding:max(18px,env(safe-area-inset-top)) 0 18px}
+nav b{font-size:20px;font-weight:800;flex:1;letter-spacing:-.01em}nav b span{color:#ff6b5c}
+nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+.lang{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:600 14px Archivo,sans-serif;cursor:pointer}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.02;margin:18px 0 10px;font-weight:800;letter-spacing:-.02em}
+h1 span{color:var(--acc)}
+.lead{color:var(--mute);margin:0 0 28px;max-width:52ch}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:26px;margin-bottom:18px}
+.card h2{margin:0 0 14px;font-size:22px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+/* progress circle: ring + water fill */
+.circle{position:relative;width:min(260px,78vw);aspect-ratio:1;margin:6px auto 4px}
+.circle svg{width:100%;height:100%;display:block}
+.ring{transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1)}
+.water{transition:y .6s cubic-bezier(.22,1,.36,1)}
+.center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.center b{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.center span{color:var(--mute);font-size:15px}
+.streak{text-align:center;color:var(--mute);margin:8px 0 0}.streak b{color:var(--ink)}
+/* logging controls */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{font:600 16px Archivo,sans-serif;cursor:pointer}
+.qbtn{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;min-height:54px;transition:transform .2s,border-color .2s}
+.qbtn:hover{border-color:var(--acc)}.qbtn:active{transform:scale(.96)}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+input,select{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:50px;font:600 16px Archivo,sans-serif}
+input[type=number]{width:130px}
+.btn{background:var(--acc);color:#0b2233;border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:700;transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.entries{color:var(--mute);font-size:15px;margin:16px 0 0}
+.entries:empty{display:none}
+/* reminder banner */
+.banner{display:none;background:#12303f;border:1px solid var(--acc2);border-radius:18px;padding:16px 20px;margin-bottom:18px;align-items:center;gap:14px}
+.banner.on{display:flex}
+.banner p{margin:0;flex:1}.banner b{color:var(--acc)}
+/* settings */
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.set label{display:grid;gap:6px;color:var(--mute);font-size:15px;font-weight:600}
+.set input,.set select{width:100%}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.check input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.note{color:var(--mute);font-size:15px;margin:14px 0 0}
+/* 7-day history */
+.hist{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end}
+.day{display:grid;gap:6px;text-align:center;color:var(--mute);font-size:13px}
+.bar{height:110px;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:flex;align-items:flex-end;overflow:hidden}
+.bar i{display:block;width:100%;background:linear-gradient(180deg,var(--acc),var(--acc2));border-radius:0 0 9px 9px;transition:height .5s}
+.day b{color:var(--ink);font-size:14px}
+footer{border-top:1px solid var(--line);padding:32px 0 max(32px,env(safe-area-inset-bottom));color:var(--mute);font-size:15px;margin-top:26px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px}footer b{color:var(--ink);flex:1}
+footer a{text-decoration:none;font-weight:600}footer a:hover{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div class="wrap">
+<nav><b>Cosmic <span>Capivara</span></b><a href="../" data-i="nav_home">Home</a><a href="../#apps" data-i="nav_apps">Apps</a><button class="lang" id="lang" type="button">PT</button></nav>
+
+<h1>Lembrete de <span>Água</span></h1>
+<p class="lead" data-i="lead">A calm little hydration tracker. Log each glass and watch the circle fill toward your daily goal. No ads, no tracking, no account — everything stays on your device.</p>
+
+<div class="banner" id="banner" role="status">
+  <p><b data-i="banner_h">Time for water 💧</b><br><span data-i="banner_p">A glass now keeps the day on track.</span></p>
+  <button class="btn sec" id="dismiss" type="button" data-i="dismiss">Later</button>
+</div>
+
+<div class="grid">
+  <section class="card" aria-label="Progress">
+    <div class="circle">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <defs><clipPath id="cup"><circle cx="120" cy="120" r="100"/></clipPath></defs>
+        <circle cx="120" cy="120" r="100" fill="#1a2b33"/>
+        <g clip-path="url(#cup)"><rect class="water" id="water" x="20" y="220" width="200" height="200" fill="#2b7fb8" opacity=".55"/></g>
+        <circle cx="120" cy="120" r="108" fill="none" stroke="#3a2d29" stroke-width="10"/>
+        <circle class="ring" id="ring" cx="120" cy="120" r="108" fill="none" stroke="#4db8e8" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="678.6" stroke-dashoffset="678.6" transform="rotate(-90 120 120)"/>
+      </svg>
+      <div class="center"><b id="total">0 ml</b><span id="ofgoal"></span></div>
+    </div>
+    <p class="streak" id="streak"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-i="log_h">Log a drink</h2>
+    <div class="quick">
+      <button class="qbtn" type="button" data-ml="100">100 ml</button>
+      <button class="qbtn" type="button" data-ml="200">200 ml</button>
+      <button class="qbtn" type="button" data-ml="300">300 ml</button>
+      <button class="qbtn" type="button" data-ml="500">500 ml</button>
+    </div>
+    <div class="row">
+      <input type="number" id="custom" min="1" max="2000" step="10" inputmode="numeric" placeholder="ml" aria-label="ml">
+      <button class="btn" id="add" type="button" data-i="add">Add</button>
+      <button class="btn sec" id="undo" type="button" data-i="undo">Undo last</button>
+    </div>
+    <p class="entries" id="entries"></p>
+  </section>
+</div>
+
+<section class="card">
+  <h2 data-i="set_h">Goal &amp; reminders</h2>
+  <div class="set">
+    <label><span data-i="goal">Daily goal (ml)</span><input type="number" id="goal" min="250" max="6000" step="50"></label>
+    <label><span data-i="rem_on">Reminders</span><span class="check"><input type="checkbox" id="remOn"><span data-i="rem_on2">On</span></span></label>
+    <label><span data-i="rem_start">From</span><input type="time" id="remStart"></label>
+    <label><span data-i="rem_end">Until</span><input type="time" id="remEnd"></label>
+    <label><span data-i="rem_every">Every</span>
+      <select id="remEvery">
+        <option value="1">1 h</option><option value="2">2 h</option><option value="3">3 h</option><option value="4">4 h</option>
+      </select></label>
+  </div>
+  <p class="note" id="nextRem"></p>
+  <p class="note" data-i="rem_note">Honest note: reminders only appear inside this page while it is open — the web can't nudge you from a closed tab without notifications and accounts, and this app has neither. Keeping the tab open (or adding it to your home screen) works best.</p>
+</section>
+
+<section class="card">
+  <h2 data-i="hist_h">Last 7 days</h2>
+  <div class="hist" id="hist"></div>
+</section>
+</div>
+
+<footer><div class="wrap"><b>Cosmic Capivara 🦫</b><a href="../" data-i="nav_home2">Home</a><a href="https://github.com/cosmic-capivara/website" target="_blank" rel="noopener" data-i="code">Code</a><a href="https://ko-fi.com/cosmiccapivara" target="_blank" rel="noopener" data-i="coffee">☕ Buy me a coffee</a></div></footer>
+
+<script>
+{
+/* Lembrete de Água — single file, localStorage only, no tracking. */
+const PT={nav_home:'Início',nav_apps:'Apps',nav_home2:'Início',code:'Código',coffee:'☕ Me pague um café',
+lead:'Um lembrete de hidratação simples e tranquilo. Registre cada copo e veja o círculo encher até sua meta diária. Sem anúncios, sem rastreamento, sem cadastro — tudo fica no seu aparelho.',
+banner_h:'Hora de beber água 💧',banner_p:'Um copo agora mantém o dia no ritmo.',dismiss:'Depois',
+log_h:'Registrar',add:'Adicionar',undo:'Desfazer último',
+set_h:'Meta e lembretes',goal:'Meta diária (ml)',rem_on:'Lembretes',rem_on2:'Ativados',rem_start:'Das',rem_end:'Até',rem_every:'A cada',
+rem_note:'Sendo honesto: os lembretes só aparecem dentro desta página enquanto ela está aberta — a web não consegue te avisar com a aba fechada sem notificações e cadastro, e este app não tem nenhum dos dois. Manter a aba aberta (ou adicionar à tela inicial) funciona melhor.',
+hist_h:'Últimos 7 dias'};
+const EN={};for(const el of document.querySelectorAll('[data-i]'))EN[el.dataset.i]=el.innerHTML;
+const S={
+ en:{of:'of',goalMet:'Goal reached — nicely done! 🎉',streak:d=>d===1?'<b>1 day</b> streak':`<b>${d} days</b> streak`,noStreak:'Reach today’s goal to start a streak',
+     today:'Today so far',next:t=>`Next reminder at ${t}.`,remOff:'Reminders are off.',remDone:'No more reminders today.',fmt:ml=>ml>=1000?(ml/1000).toFixed(ml%1000?1:0)+' L':ml+' ml'},
+ pt:{of:'de',goalMet:'Meta batida — muito bem! 🎉',streak:d=>d===1?'<b>1 dia</b> de sequência':`<b>${d} dias</b> de sequência`,noStreak:'Bata a meta de hoje para começar uma sequência',
+     today:'Hoje até agora',next:t=>`Próximo lembrete às ${t}.`,remOff:'Lembretes desligados.',remDone:'Sem mais lembretes hoje.',fmt:ml=>ml>=1000?(ml/1000).toFixed(ml%1000?1:0).replace('.',',')+' L':ml+' ml'}};
+let L;try{L=localStorage.getItem('lc-lang')}catch(e){}
+if(!L)L=/^pt/i.test(navigator.language||'')?'pt':'en';
+
+/* state */
+const KEY='lembrete-agua';
+let st={goal:2000,rem:{on:true,start:'08:00',end:'22:00',every:2},days:{},dismissed:''};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.days)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dayKey(new Date());
+const entries=k=>(st.days[k]||[]);
+const totalOf=k=>entries(k).reduce((a,e)=>a+e.ml,0);
+/* keep the last ~60 days */
+for(const k of Object.keys(st.days))if((Date.now()-new Date(k+'T12:00'))>60*864e5)delete st.days[k];
+
+const $=id=>document.getElementById(id);
+const mins=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const slots=()=>{const out=[];for(let m=mins(st.rem.start);m<=mins(st.rem.end);m+=st.rem.every*60)out.push(m);return out};
+
+function render(){
+  const t=S[L],k=today(),tot=totalOf(k),pct=Math.min(1,tot/st.goal);
+  $('total').textContent=t.fmt(tot);
+  $('ofgoal').textContent=tot>=st.goal?t.goalMet:`${t.of} ${t.fmt(st.goal)} · ${Math.round(pct*100)}%`;
+  $('ring').style.strokeDashoffset=678.6*(1-pct);
+  $('water').setAttribute('y',220-200*pct);
+  /* streak: consecutive goal days ending today (or yesterday, if today is still open) */
+  let streak=0;const d=new Date();
+  if(totalOf(dayKey(d))<st.goal)d.setDate(d.getDate()-1);
+  while(totalOf(dayKey(d))>=st.goal){streak++;d.setDate(d.getDate()-1)}
+  $('streak').innerHTML=streak?t.streak(streak):t.noStreak;
+  /* today's entries */
+  const es=entries(k);
+  $('entries').textContent=es.length?`${t.today}: `+es.map(e=>`${t.fmt(e.ml)} · ${e.t}`).join('  ·  '):'';
+  $('undo').disabled=!es.length;
+  /* 7-day history */
+  const loc=L==='pt'?'pt-BR':'en-US';let html='';
+  for(let i=6;i>=0;i--){const dd=new Date();dd.setDate(dd.getDate()-i);const kk=dayKey(dd),v=totalOf(kk);
+    html+=`<div class="day"><div class="bar"><i style="height:${Math.min(100,v/st.goal*100)}%"></i></div><b>${t.fmt(v)}</b><span>${dd.toLocaleDateString(loc,{weekday:'short'}).replace('.','')}</span></div>`}
+  $('hist').innerHTML=html;
+  /* reminders */
+  const now=new Date(),nowM=now.getHours()*60+now.getMinutes(),ss=slots();
+  const due=ss.filter(m=>m<=nowM).pop();
+  const lastT=es.length?mins(es[es.length-1].t):-1;
+  const overdue=st.rem.on&&due!==undefined&&nowM<=mins(st.rem.end)&&tot<st.goal&&lastT<due&&st.dismissed!==k+'@'+due;
+  $('banner').classList.toggle('on',!!overdue);
+  const next=ss.find(m=>m>nowM);
+  $('nextRem').textContent=!st.rem.on?t.remOff:(next!==undefined&&nowM<=mins(st.rem.end)?t.next(hhmm(next)):t.remDone);
+}
+function applyLang(){
+  const D=L==='pt'?PT:EN;
+  for(const el of document.querySelectorAll('[data-i]'))if(D[el.dataset.i])el.innerHTML=D[el.dataset.i];
+  document.documentElement.lang=L==='pt'?'pt-BR':'en';
+  $('lang').textContent=L==='pt'?'EN':'PT';
+  render();
+}
+$('lang').onclick=()=>{L=L==='pt'?'en':'pt';try{localStorage.setItem('lc-lang',L)}catch(e){}applyLang()};
+
+/* logging */
+function log(ml){
+  if(!(ml>0&&ml<=2000))return;
+  const k=today(),now=new Date();
+  (st.days[k]=st.days[k]||[]).push({ml:Math.round(ml),t:hhmm(now.getHours()*60+now.getMinutes())});
+  save();render();
+}
+for(const b of document.querySelectorAll('.qbtn'))b.onclick=()=>log(+b.dataset.ml);
+$('add').onclick=()=>{log(+$('custom').value);$('custom').value=''};
+$('custom').addEventListener('keydown',e=>{if(e.key==='Enter')$('add').click()});
+$('undo').onclick=()=>{const es=st.days[today()];if(es&&es.length){es.pop();save();render()}};
+$('dismiss').onclick=()=>{
+  const now=new Date(),due=slots().filter(m=>m<=now.getHours()*60+now.getMinutes()).pop();
+  st.dismissed=today()+'@'+due;save();render();
+};
+
+/* settings */
+$('goal').value=st.goal;$('remOn').checked=st.rem.on;
+$('remStart').value=st.rem.start;$('remEnd').value=st.rem.end;$('remEvery').value=st.rem.every;
+const setChanged=()=>{
+  const g=Math.round(+$('goal').value);
+  if(g>=250&&g<=6000)st.goal=g;
+  st.rem={on:$('remOn').checked,start:$('remStart').value||'08:00',end:$('remEnd').value||'22:00',every:+$('remEvery').value};
+  if(mins(st.rem.end)<mins(st.rem.start))st.rem.end=st.rem.start;
+  save();render();
+};
+for(const id of['goal','remOn','remStart','remEnd','remEvery'])$(id).addEventListener('change',setChanged);
+
+applyLang();
+setInterval(render,60000); /* re-check reminders + day rollover while open */
+}
+</script>
+</body></html>
