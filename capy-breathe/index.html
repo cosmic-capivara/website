@@ -154,8 +154,8 @@ textarea{width:100%;padding:14px 16px;min-height:110px;resize:vertical}
 <div class="pick dur" id="durations" role="group" aria-label="Minutes"></div>
 
 <div class="pills">
-  <span class="pill" id="streakPill">🔥 <b>0</b></span>
-  <span class="pill" id="todayPill">🌿 <b>0 min</b></span>
+  <button class="pill" id="streakPill" type="button">🔥 <b>0</b></button>
+  <button class="pill" id="todayPill" type="button">🌿 <b>0 min</b></button>
   <button class="pill" id="share" type="button" hidden>↗ <span data-i="share">Share</span></button>
 </div>
 
@@ -229,7 +229,7 @@ const T={
   sup_h:'Support the developer',sup_p:'Capy Breathe is free and ad-free. A coffee helps keep it alive.',kofi:'Support on Ko-fi',madeby:'Made by',
   ready:'Ready?',tapStart:'Tap the capybara to start',tapPause:'Tap to pause',tapResume:'Tap to resume',
   in:'Breathe in',hold:'Hold',out:'Breathe out',done:'Well done 🌿',doneSub:'The capybara is proud of you.',
-  min:'min',today:m=>`${m} min`,copied:'Copied ✓',
+  min:'min',today:m=>`${m} min`,copied:'Copied ✓',streakInfo:'🔥 Days in a row breathing with the capybara',todayInfo:'🌿 Minutes breathed today',
   shareText:(m,d)=>`${m} min of breathing with the capybara 🦫🌿 ${d} ${d===1?'day':'days'} in a row #CapyBreathe`,
   fbOk:'Thank you! Sent ✓',fbErr:'Could not send. Try again.',fbSlow:'Too many messages. Try later.',pixCopied:'Pix code copied ✓'},
  pt:{share:'Compartilhar',feedback:'Feedback',support:'Apoiar',feedback2:'Feedback',support2:'Apoiar',
@@ -239,7 +239,7 @@ const T={
   sup_h:'Apoie o desenvolvedor',sup_p:'O Capy Breathe é gratuito e sem anúncios. Um café ajuda a mantê-lo vivo.',kofi:'Apoiar no Ko-fi',madeby:'Feito por',
   ready:'Pronto?',tapStart:'Toque na capivara para começar',tapPause:'Toque para pausar',tapResume:'Toque para continuar',
   in:'Inspire',hold:'Segure',out:'Expire',done:'Muito bem 🌿',doneSub:'A capivara está orgulhosa de você.',
-  min:'min',today:m=>`${m} min`,copied:'Copiado ✓',
+  min:'min',today:m=>`${m} min`,copied:'Copiado ✓',streakInfo:'🔥 Dias seguidos respirando com a capivara',todayInfo:'🌿 Minutos respirados hoje',
   shareText:(m,d)=>`${m} min respirando com a capivara 🦫🌿 ${d} ${d===1?'dia':'dias'} seguidos #CapyBreathe`,
   fbOk:'Obrigado! Mensagem enviada ✓',fbErr:'Não foi possível enviar. Tente de novo.',fbSlow:'Muitas mensagens seguidas. Tente mais tarde.',pixCopied:'Código Pix copiado ✓'}};
 let L;try{L=localStorage.getItem('lc-lang')}catch(e){}
@@ -263,6 +263,8 @@ function streakDays(){
   return n;
 }
 let toastTimer=null;
+$('streakPill').onclick=()=>toast(t().streakInfo);
+$('todayPill').onclick=()=>toast(t().todayInfo);
 function toast(msg){const el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3200)}
 
 /* fireflies */
