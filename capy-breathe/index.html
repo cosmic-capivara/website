@@ -533,7 +533,7 @@ function applyLang(){
   for(const el of document.querySelectorAll('[data-i]'))if(t()[el.dataset.i])el.innerHTML=t()[el.dataset.i];
   for(const el of document.querySelectorAll('[data-ph]'))if(t()[el.dataset.ph])el.placeholder=t()[el.dataset.ph];
   document.documentElement.lang=L==='pt'?'pt-BR':'en';
-  $('lang').textContent=L==='pt'?'EN':'PT';
+  $('lang').textContent=L==='pt'?'PT':'EN';
   $('pixBox').hidden=L!=='pt';
   renderPickers();renderPills();
   if(!running&&!started)resetSession();
