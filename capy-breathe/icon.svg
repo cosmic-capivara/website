@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".38" r=".85">
+      <stop offset="0" stop-color="#3a2c4d"/><stop offset="1" stop-color="#17110f"/>
+    </radialGradient>
+    <radialGradient id="orb" cx=".38" cy=".32" r=".85">
+      <stop offset="0" stop-color="#c9f5ea"/><stop offset=".4" stop-color="#7fd8c9"/>
+      <stop offset=".75" stop-color="#3aa79b"/><stop offset="1" stop-color="#1d5f63"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#7fd8c9" stroke-opacity=".3" stroke-width="6"/>
+  <circle cx="256" cy="256" r="168" fill="url(#orb)"/>
+  <g fill="#ffe9a8">
+    <circle cx="92" cy="120" r="7" opacity=".9"/><circle cx="428" cy="150" r="6" opacity=".8"/>
+    <circle cx="404" cy="392" r="8" opacity=".7"/><circle cx="84" cy="376" r="5" opacity=".8"/>
+    <circle cx="140" cy="448" r="5" opacity=".6"/><circle cx="386" cy="66" r="5" opacity=".6"/>
+  </g>
+  <!-- capybara -->
+  <g>
+    <circle cx="186" cy="212" r="24" fill="#7f5536"/><circle cx="326" cy="212" r="24" fill="#7f5536"/>
+    <circle cx="186" cy="212" r="11" fill="#bd8c61"/><circle cx="326" cy="212" r="11" fill="#bd8c61"/>
+    <rect x="164" y="202" width="184" height="132" rx="64" fill="#9e6b45"/>
+    <rect x="204" y="264" width="104" height="58" rx="29" fill="#bd8c61"/>
+    <ellipse cx="238" cy="282" rx="9" ry="6" fill="#2a1a12"/><ellipse cx="274" cy="282" rx="9" ry="6" fill="#2a1a12"/>
+    <path d="M256 290v10M256 300a12 12 0 0 1-24 0M256 300a12 12 0 0 0 24 0" stroke="#2a1a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M204 242a14 14 0 0 0 28 0M280 242a14 14 0 0 0 28 0" stroke="#2a1a12" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="192" cy="272" r="11" fill="#f2a49b" opacity=".8"/><circle cx="320" cy="272" r="11" fill="#f2a49b" opacity=".8"/>
+  </g>
+</svg>
